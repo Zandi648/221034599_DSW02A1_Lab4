@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      /* Layout for main images and favourites */
+      #pics,
+      #favourites {
+        display: flex; /* put images in a row */
+        flex-wrap: wrap; /* wrap to next line if too many */
+        gap: 10px; /* space between images */
+        margin-bottom: 20px;
+      }
+
+      /* Make all images same size and keep proportions */
+      #pics img,
+      #favourites img {
+        width: 150px; /* all images 150px wide */
+        height: 150px; /* all images 150px tall */
+        object-fit: cover; /* crop to fit without stretching */
+        cursor: pointer; /* pointer on hover */
+        border-radius: 5px; /* optional: rounded corners */
+        transition:
+          transform 0.3s ease,
+          border 0.3s ease; /* smooth highlight effect */
+      }
+
+      /* Highlight selected images */
+      .selected {
+        border: 3px solid green;
+        transform: scale(1.05); /* slight zoom effect when selected */
+      }
+    </style>
+  </head>
+  <body>
+    <h2>Freedom Fighter pics</h2>
+    <div id="pics">
+      <img src="mandel1.jpg" alt="Mandela posing" />
+      <img src="mandela2.jpg" alt="Mandela young" />
+      <img src="mandela3.jpg" alt="Mandela smiling" />
+      <img src="mandela4.webp" alt="Mandela as President" />
+      <img src="mandela5.jpg" alt="Mandela holding book" />
+      <img src="mandela6.jpg" alt="Mandela giving speech" />
+    </div>
+
+    <!-- Favourites area -->
+    <h2>Favourites</h2>
+    <div id="favourites"></div>
+
+    <!-- Actions log -->
+    <h3>Actions</h3>
+    <ul id="actions"></ul>
+
+    <!-- Remaining counter -->
+    <p id="counter"></p>
+  </body>
+  <script src="freedom_fighter.js"></script>
+</html>
